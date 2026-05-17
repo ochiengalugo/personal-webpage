@@ -1,0 +1,26 @@
+{
+  "store_info": [
+    {
+      "id": "1",
+      "name": "Coffee R Us",
+      "description": "The go to store for your coffee needs",
+      "phone_number": "555-555-555"
+    }
+  ],
+  "coffee": [
+    {
+      "id": "1",
+      "name": "Vanilla Bean",
+      "description": "Medium Roast, nutty flavor",
+      "origin": "Colombia",
+      "price": 10.00
+    },
+    {
+      "id": "2",
+      "name": "House Blend",
+      "description": "Dark Roast, Rich flavor",
+      "origin": "Vietnam",
+      "price": 12.00
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+:root {
+  --primary-bg: #8b5a2b;
+  --secondary-bg: #6f4e37;
+  --dark-bg: #5c4033;
+  --light-text: #f5ebe0;
+  --card-bg: #ebd9c8;
+}
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: var(--light-text);
+  color: #333;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--dark-bg);
+  padding: 15px 0;
+}
+
+nav a {
+  color: var(--light-text);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 5px 10px;
+}
+
+nav a.active {
+  border-bottom: 2px solid var(--light-text);
+}
+
+.hero {
+  background-color: var(--primary-bg);
+  color: var(--light-text);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0 0 10px 0;
+}
+
+.shop-container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+.sidebar {
+  flex: 1;
+  max-width: 250px;
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  border-radius: 8px;
+  color: var(--light-text);
+}
+
+.sidebar input {
+  width: 90%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: none;
+}
+
+.product-grid {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.coffee-card {
+  background-color: var(--card-bg);
+  border: 2px solid var(--secondary-bg);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.form-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background-color: var(--secondary-bg);
+  padding: 30px;
+  border-radius: 8px;
+  color: var(--light-text);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+button {
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
