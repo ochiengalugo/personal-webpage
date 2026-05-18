@@ -1,122 +1,328 @@
+/* ==========================================================================
+   GLOBAL THEME RESET & BASE VARIABLES
+   ========================================================================== */
 :root {
-  --primary-bg: #8b5a2b;
-  --secondary-bg: #6f4e37;
-  --dark-bg: #5c4033;
-  --light-text: #f5ebe0;
-  --card-bg: #ebd9c8;
+  --bg-primary: #0a192f;       /* Deep navy blue for the main background */
+  --bg-panel: #172a45;         /* Lighter steel blue for sidebars and panels */
+  --accent-red: #e63946;       /* Vibrant red for buttons, active tabs, and badges */
+  --accent-red-hover: #c92a3a; /* Darker red for hover states */
+  --text-light: #f8f9fa;       /* Off-white for crisp text readability */
+  --text-muted: #a8b2d1;       /* Grayish blue for secondary descriptions */
+  --card-bg: #ffffff;          /* Clean white background for product cards to stand out */
 }
 
 body {
   margin: 0;
-  font-family: 'Arial', sans-serif;
-  background-color: var(--light-text);
-  color: #333;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-light);
 }
 
-nav {
+/* ==========================================================================
+   NAVBAR (HEADER NAVIGATION)
+   ========================================================================== */
+.navbar {
   display: flex;
   justify-content: space-around;
-  background-color: var(--dark-bg);
-  padding: 15px 0;
+  background-color: #0f233c;    /* Deep solid blue navbar ribbon */
+  padding: 18px 0;
+  border-bottom: 3px solid var(--accent-red); /* Bold red underline for the header */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-nav a {
-  color: var(--light-text);
+.nav-link {
+  color: var(--text-muted);
   text-decoration: none;
-  font-weight: bold;
   font-size: 1.1rem;
-  padding: 5px 10px;
-}
-
-nav a.active {
-  border-bottom: 2px solid var(--light-text);
-}
-
-.hero {
-  background-color: var(--primary-bg);
-  color: var(--light-text);
-  text-align: center;
-  padding: 60px 20px;
-}
-
-.hero h1 {
-  font-size: 3rem;
-  margin: 0 0 10px 0;
-}
-
-.shop-container {
-  display: flex;
-  padding: 20px;
-  gap: 20px;
-}
-
-.sidebar {
-  flex: 1;
-  max-width: 250px;
-  background-color: var(--secondary-bg);
-  padding: 20px;
-  border-radius: 8px;
-  color: var(--light-text);
-}
-
-.sidebar input {
-  width: 90%;
-  padding: 8px;
-  margin-bottom: 15px;
+  font-weight: 600;
+  padding: 6px 16px;
   border-radius: 4px;
-  border: none;
+  transition: all 0.3s ease;
 }
 
-.product-grid {
-  flex: 3;
+.nav-link:hover {
+  color: var(--text-light);
+  background-color: rgba(230, 57, 70, 0.1); /* Subtle red glow on hover */
+}
+
+/* The active link state indicator (Matches your mockup layout) */
+.nav-link.active {
+  color: var(--text-light);
+  background-color: var(--accent-red); /* Dynamic solid red background block */
+  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.4);
+}
+
+/* ==========================================================================
+   SHOP PAGE VIEW LAYOUT
+   ========================================================================== */
+.shop-page-container {
+  padding: 40px;
+  box-sizing: border-box;
+  min-height: calc(100vh - 65px);
+}
+
+.shop-layout {
+  display: flex;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Sidebar Panel */
+.shop-sidebar {
+  width: 260px;
+  background-color: var(--bg-panel);
+  padding: 30px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  border-left: 4px solid var(--accent-red); /* Sharp accent border strip */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+/* Rounded Pill Search Bar */
+.sidebar-search {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: 2px solid transparent;
+  background-color: #1f3654;
+  color: var(--text-light);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.sidebar-search:focus {
+  border-color: var(--accent-red);
+  background-color: #243f63;
+}
+
+.sidebar-search::placeholder {
+  color: #798da3;
+}
+
+/* Location Filter Radio Rows */
+.filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* Customized Radio Bullets */
+.custom-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background-color: #1f3654;
+  border: 2px solid var(--text-muted);
+  border-radius: 4px; /* Square-ish rounded look from document layout */
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.custom-radio:checked {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+.custom-radio:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 1px;
+}
+
+.location-text {
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4-COLUMN COFFEE PRODUCT GRID
+   ========================================================================== */
+.cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: max-content;
+  gap: 25px;
+  flex-grow: 1;
 }
 
-.coffee-card {
+/* High Contrast Product Card Styling */
+.coffee-mock-card {
   background-color: var(--card-bg);
-  border: 2px solid var(--secondary-bg);
-  padding: 15px;
-  border-radius: 8px;
+  border-radius: 16px;
+  padding: 24px 20px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-bottom: 5px solid #0f233c; /* Navy blue base anchor weight */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
 }
 
+.coffee-mock-card:hover {
+  transform: translateY(-5px);
+  border-bottom-color: var(--accent-red); /* Switches base block edge red on hover */
+  box-shadow: 0 12px 24px rgba(230, 57, 70, 0.2);
+}
+
+.card-title {
+  font-size: 1.35rem;
+  color: #0a192f; /* Navy text for clear visibility over white backing */
+  margin: 0;
+  font-weight: 700;
+}
+
+.card-description {
+  font-size: 1rem;
+  color: #4a5568;
+  margin: 0;
+  font-style: italic;
+}
+
+.card-origin {
+  font-size: 0.95rem;
+  color: #1a365d;
+  font-weight: 600;
+  background-color: #ebf8ff; /* Clean light blue capsule pill label */
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.card-price {
+  font-size: 1.2rem;
+  color: var(--accent-red); /* Red pop font for pricing text data */
+  font-weight: 800;
+  margin: auto 0 0 0;
+}
+
+/* ==========================================================================
+   ADMIN PORTAL FORM DASHBOARD
+   ========================================================================== */
 .form-container {
+  background-color: var(--bg-panel);
+  padding: 30px;
+  border-radius: 12px;
   max-width: 500px;
   margin: 40px auto;
-  background-color: var(--secondary-bg);
-  padding: 30px;
-  border-radius: 8px;
-  color: var(--light-text);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  border-top: 4px solid var(--accent-red);
+}
+
+.form-container h2 {
+  color: var(--text-light);
+  margin-top: 0;
+  font-size: 1.5rem;
+  border-bottom: 1px solid #1f3654;
+  padding-bottom: 10px;
 }
 
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .form-group label {
-  display: block;
-  margin-bottom: 5px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.form-group input, .form-group textarea, .form-group select {
+.form-group input, 
+.form-group textarea, 
+.form-group select {
   width: 100%;
-  padding: 8px;
-  border-radius: 4px;
-  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 2px solid #1f3654;
+  background-color: #0f233c;
+  color: var(--text-light);
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
 }
 
-button {
-  background-color: var(--dark-bg);
-  color: var(--light-text);
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+  border-color: var(--accent-red);
+}
+
+/* Interactive Submission Forms Panel Actions Button Clusters */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+button[type="submit"] {
+  background-color: var(--accent-red);
+  color: white;
   border: none;
-  padding: 10px 20px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
   cursor: pointer;
-  border-radius: 4px;
-  font-weight: bold;
+  flex-grow: 1;
+  transition: background 0.2s ease;
 }
 
-button:hover {
-  opacity: 0.9;
+button[type="submit"]:hover {
+  background-color: var(--accent-red-hover);
+}
+
+/* Delete Button Specific overrides */
+button.delete-btn {
+  background-color: transparent;
+  color: #ff4d4d;
+  border: 2px solid #ff4d4d;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button.delete-btn:hover {
+  background-color: #ff4d4d;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 77, 77, 0.3);
+}
+
+/* Loading Layout Display State */
+.loading-app {
+  text-align: center;
+  padding: 100px;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-weight: bold;
 }

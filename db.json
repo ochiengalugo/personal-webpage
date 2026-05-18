@@ -13,14 +13,22 @@
       "name": "Vanilla Bean",
       "description": "Medium Roast, nutty flavor",
       "origin": "Colombia",
-      "price": 10.00
+      "price": 10.06
     },
     {
       "id": "2",
       "name": "House Blend",
       "description": "Dark Roast, Rich flavor",
       "origin": "Vietnam",
-      "price": 12.00
+      "price": 12
+    },
+    {
+      "name": "Izary Coffee",
+      "description": "made from izary coffee beans",
+      "origin": "Kenya",
+      "price": 15,
+      "id": "1MBKwatGJXQ"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

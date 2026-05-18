@@ -9,10 +9,10 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
   const [editId, setEditId] = useState('');
   const [patchPrice, setPatchPrice] = useState('');
 
-  // Example of using useRef for direct interaction control if needed
+  
   const nameInputRef = useRef(null);
 
-  // Handle POST Request
+  
   const handleCreateProduct = async (e) => {
     e.preventDefault();
     const newCoffee = { name, description, origin, price: parseFloat(price) };
@@ -26,7 +26,7 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
       const savedCoffee = await response.json();
       setCoffeeData([...coffeeList, savedCoffee]);
       
-      // Reset Fields
+      
       setName(''); setDescription(''); setOrigin(''); setPrice('');
       nameInputRef.current.focus();
     } catch (err) {
@@ -34,7 +34,7 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
     }
   };
 
-  // Handle PATCH Request
+  
   const handlePatchProduct = async (e) => {
     e.preventDefault();
     if (!editId) return;
@@ -53,12 +53,35 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
       console.error("Error patching item price: ", err);
     }
   };
+  
+const handleDeleteProduct = async (e) => {
+  e.preventDefault();
+  if (!editId) return alert("Please select a target coffee to delete.");
+
+  try {
+    const response = await fetch(`http://localhost:4000/coffee/${editId}`, {
+      method: 'DELETE',
+    });
+
+    if (response.ok) {
+      
+      const updatedList = coffeeList.filter(item => item.id !== editId);
+      setCoffeeData(updatedList);
+      
+      
+      setEditId('');
+      alert("Coffee item successfully removed from database!");
+    }
+  } catch (err) {
+    console.error("Error deleting item: ", err);
+  }
+};
 
   return (
     <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap' }}>
-      {/* POST Form Section */}
+            {/* POST */}
       <div className="form-container">
-        <h2>Add New Coffee Flavor (POST)</h2>
+        <h2>Add New Coffee Flavor</h2>
         <form onSubmit={handleCreateProduct}>
           <div className="form-group">
             <label>Coffee Name</label>
@@ -80,9 +103,9 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
         </form>
       </div>
 
-      {/* PATCH Form Section */}
+      
       <div className="form-container">
-        <h2>Update Price Administration (PATCH)</h2>
+        <h2>Update Price Administration</h2>
         <form onSubmit={handlePatchProduct}>
           <div className="form-group">
             <label>Select Target Coffee</label>
@@ -98,8 +121,18 @@ export default function AdminPortal({ coffeeList, setCoffeeData }) {
             <input type="number" step="0.01" value={patchPrice} onChange={(e) => setPatchPrice(e.target.value)} required />
           </div>
           <button type="submit">Update Price</button>
+          <div className="form-actions">
+  <button 
+    type="button" 
+    onClick={handleDeleteProduct} 
+    style={{ backgroundColor: '#a63a3a', color: 'white', marginLeft: '10px' }}
+  >
+    Delete
+  </button>
+</div>
         </form>
       </div>
+      
     </div>
   );
 }
